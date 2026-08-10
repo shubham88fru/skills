@@ -1,55 +1,77 @@
-# Micro ticket skills
+# Agent Skills
 
-Drop-in, review-sized alternatives to `/to-tickets` and `/implement`:
+A collection of reusable skills for AI coding agents. The repository can contain
+original workflows as well as opinionated variants of existing skills.
 
-- `/to-tickets-micro` turns a plan, spec, or conversation into dependency-linked
-  tickets sized for small pull requests.
-- `/implement-micro` implements exactly one of those tickets while enforcing its
-  production code-file budget.
+## Skills
 
-Both skills target one to three production code files per ticket and enforce a
-hard maximum of five. Test files, fixtures, snapshots, documentation, lockfiles,
-and generated artifacts do not count toward that limit.
-
-## Origin
-
-These are opinionated variants of Matt Pocock's
-[`/to-tickets` and `/implement` skills](https://github.com/mattpocock/skills).
-They were created because the original vertical-slice constraint could produce
-tickets with a large implementation scope, which in turn led agents to open
-huge pull requests that were difficult to review. The micro variants preserve
-the original workflow while prioritizing smaller, independently mergeable
-changes.
+| Skill | Purpose | Notes |
+| --- | --- | --- |
+| [`to-tickets-micro`](./to-tickets-micro) | Break plans and specs into dependency-linked tickets sized for small pull requests. | Part of the [micro ticket workflow](./docs/micro-ticket-workflow.md). |
+| [`implement-micro`](./implement-micro) | Implement exactly one review-sized ticket while enforcing its production code-file budget. | Part of the [micro ticket workflow](./docs/micro-ticket-workflow.md). |
 
 ## Install
 
-Install both skills directly from GitHub at user scope:
+Install a specific skill at user scope:
+
+```bash
+gh skill install shubham88fru/skills <skill-name> --scope user
+```
+
+For example:
+
+```bash
+gh skill install shubham88fru/skills to-tickets-micro --scope user
+```
+
+Preview a skill before installing it:
+
+```bash
+gh skill preview shubham88fru/skills <skill-name>
+```
+
+Install every skill only when you deliberately want the entire collection:
 
 ```bash
 gh skill install shubham88fru/skills --all --scope user
 ```
 
-Install only one skill:
+## Local development
+
+Install one skill from a local checkout:
 
 ```bash
-gh skill install shubham88fru/skills to-tickets-micro --scope user
-gh skill install shubham88fru/skills implement-micro --scope user
+gh skill install . <skill-name> --from-local --scope user
 ```
 
-Install both from a local checkout while developing:
-
-```bash
-gh skill install . --all --from-local --scope user
-```
-
-## Publish
-
-Validate and publish a tagged GitHub release:
+Validate all skills before publishing:
 
 ```bash
 gh skill publish --dry-run
-gh skill publish --tag v1.0.0
 ```
 
-The original skills remain installed. Invoke the replacements explicitly with
-`/to-tickets-micro` and `/implement-micro`.
+## Repository layout
+
+Each top-level skill directory contains a required `SKILL.md` and may include
+optional scripts, references, assets, or agent-specific metadata:
+
+```text
+skill-name/
+|-- SKILL.md
+|-- agents/
+|   `-- openai.yaml
+|-- references/
+|-- scripts/
+`-- assets/
+```
+
+Add each new skill to the catalog above so users can discover and install it
+individually.
+
+## Publish
+
+Publish a tagged GitHub release:
+
+```bash
+gh skill publish --tag v1.0.0
+```
