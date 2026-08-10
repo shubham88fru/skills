@@ -11,6 +11,16 @@ Both skills target one to three production code files per ticket and enforce a
 hard maximum of five. Test files, fixtures, snapshots, documentation, lockfiles,
 and generated artifacts do not count toward that limit.
 
+## Origin
+
+These are opinionated variants of Matt Pocock's
+[`/to-tickets` and `/implement` skills](https://github.com/mattpocock/skills).
+They were created because the original vertical-slice constraint could produce
+tickets with a large implementation scope, which in turn led agents to open
+huge pull requests that were difficult to review. The micro variants preserve
+the original workflow while prioritizing smaller, independently mergeable
+changes.
+
 ## Install
 
 Install both skills directly from GitHub at user scope:
