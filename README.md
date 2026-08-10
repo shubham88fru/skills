@@ -13,20 +13,32 @@ and generated artifacts do not count toward that limit.
 
 ## Install
 
-Install both skills from a local checkout:
+Install both skills directly from GitHub at user scope:
 
 ```bash
-skills install ./to-tickets-micro --global --all --yes
-skills install ./implement-micro --global --all --yes
+gh skill install shubham88fru/skills --all --scope user
 ```
 
-Install from GitHub:
+Install only one skill:
 
 ```bash
-git clone https://github.com/shubham88fru/skills.git
-cd skills
-skills install ./to-tickets-micro --global --all --yes
-skills install ./implement-micro --global --all --yes
+gh skill install shubham88fru/skills to-tickets-micro --scope user
+gh skill install shubham88fru/skills implement-micro --scope user
+```
+
+Install both from a local checkout while developing:
+
+```bash
+gh skill install . --all --from-local --scope user
+```
+
+## Publish
+
+Validate and publish a tagged GitHub release:
+
+```bash
+gh skill publish --dry-run
+gh skill publish --tag v1.0.0
 ```
 
 The original skills remain installed. Invoke the replacements explicitly with
